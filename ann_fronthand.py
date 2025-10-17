@@ -60,12 +60,10 @@ input_data = pd.concat([input_data.reset_index(drop=True),geo_encoded_df],axis=1
 
 input_data_scaled = scaler.transform(input_data)
 
-prediction =model.predict(input_data_scaled)
+prediction_salary=model.predict(input_data_scaled)
 
-prediction_proba = prediction[0][0]
+prediction_salary = prediction[0][0]
 
-st.write(f"SALARY REGRESSION MODEL: {prediction_proba:.2f}")
+st.success(f"SALARY REGRESSION MODEL: ${prediction_salary:.2f}")
 
-final_salary=prediction_proba*1000
-st.subheader('Your salary is:')
-print('final_salary')
+
